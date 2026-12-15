@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The tree $D(20,20)$ consists of two adjacent centres, each with its own set of twenty pendant leaves.",
+      "id": "fixed-leaf-count",
+      "lean_fragment": "let vertices := Bool ⊕ (Fin 20 ⊕ Fin 20)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres",
+      "id": "joined-centres",
+      "lean_fragment": "| .inl b, .inl d => b ≠ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with its own set of twenty pendant leaves",
+      "id": "pendant-edges",
+      "lean_fragment": "| .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A three-colouring assigns one of three available colours to each edge, and colours may be unused.",
+      "id": "all-edge-colourings",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 42) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its copies are ordinary subgraphs, so extra edges are allowed among the selected vertices.",
+      "id": "ordinary-spanning-copy",
+      "lean_fragment": "∃ (c : Fin 3) (f : vertices ≃ Fin 42),\n      ∀ u v : vertices, adjacent u v → ¬ (χ.labelGraph c).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a colour absent from every edge of that copy",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (c : Fin 3) (f : vertices ≃ Fin 42),\n      ∀ u v : vertices, adjacent u v → ¬ (χ.labelGraph c).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decide whether $R^3_2(D(20,20))=42$.",
+      "id": "ramsey-equality",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 42) (Fin 3),\n    ∃ (c : Fin 3) (f : vertices ≃ Fin 42),\n      ∀ u v : vertices, adjacent u v → ¬ (χ.labelGraph c).Adj (f u) (f v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0190fe6409bc3d501160667467f74f0cca2513c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition quantifies over all edge-colourings at order forty-two and asks for a spanning double star with one colour absent from all its edges. The tree’s order supplies the lower bound that makes this equivalent to the Ramsey equality.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question in version one of their preprint. The cited Trureturing formalization supplies the counterexample through a blow-up of its fourteen-vertex colouring.",
+      "motivation": "The second sentence of Problem 9.1 asks whether the order of the tree already forces a colour-avoiding copy for each listed balanced double star. With twenty leaves at each centre, this asks whether all three-colourings of the edges of the complete graph on forty-two vertices contain such a copy.",
+      "statement": "Decide whether $R^3_2(D(20,20))=42$. Equivalently, does every three-colouring of the edges of $K_{42}$ admit a copy of $D(20,20)$ and a colour absent from every edge of that copy?",
+      "title": "Ramsey equality for the balanced double star with twenty leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题遍历四十二顶点完全图的全部三色边染色，要求一个所有树边共同避开一种颜色的生成双星。树的顶点数给出拉姆齐数的下界，使这个表述与取等问题等价。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在预印本第一版提出该问题。登记所引的 Trureturing 形式化从十四顶点的染色出发，通过膨胀构造给出反例。",
+      "motivation": "Problem 9.1 第二句逐一询问所列平衡双星能否在树阶达到避色拉姆齐数。每侧固定二十叶时，问题是四十二顶点完全图的每一种三色边染色是否都含有相应的避色副本。",
+      "statement": "判定 $R^3_2(D(20,20))=42$ 是否成立。等价地，$K_{42}$ 的每一种三边染色是否都存在一个 $D(20,20)$ 副本和一种该副本所有边共同避开的颜色？",
+      "title": "每侧二十叶的平衡双星是否在树阶达到三色避色拉姆齐数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032634-2801-TwentyLeafBalancedDoubleStarRamseyEquality",
+  "review_scope": {
+    "boundary_cases": "K₄₁ 及更小宿主容不下 42 个不同顶点。K₄₂ 的副本覆盖全部宿主顶点。较大的宿主允许部分覆盖，避色强制性质由完全子图限制向上保持。其它叶数没有进入冻结量词。",
+    "correspondence": {
+      "conclusion": "待判定的肯定命题是 R^3_2(D(20,20))=42。等价地，对每个这样的染色 χ，都存在一种颜色 c 和一个普通 D(20,20) 副本，使 c 在该副本全部树边上缺席。先给 χ，再选同一个 c 和同一个副本。",
+      "correspondence": "README 第 5 行与第 13 行给出等号、避色表述、图的定义和顶点数下界。Target 第 4–10 行定义双星顶点及邻接，第 11–13 行量化 K₄₂ 的三色边染色和统一的副本及避色。D(20,20) 与宿主同阶，普通副本所对应的单射恰为双射。R^3_2(D(20,20))≥42 使阈值 42 的迫使性质等价于等号。冻结英文题面与管理登记中文题面保留相同的公式、对象及量词。",
+      "definitions": "第 1 页明确三色边染色允许颜色不用，并在 Definition 1.1 定义 R^3_2(G) 为迫使每种三色边染色含有某一颜色缺席的 G 副本的最小完全图阶数。同页定义 D(a,b) 为两个连边的中心加各自的 a、b 个叶顶点。固定 a=b=20 得到 42 个顶点和 41 条树边。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "宿主为 42 个顶点的有限简单完全图。任给一个以三种颜色为值域的无向边标记。三种颜色为可用标签，可有未用标签。a=b=20 是固定参数。",
+      "reviewer": "site-review-k9wJx-c0Xq2MmSU1yfZhGNyTIF-HbTbfXkJC46GrsTE",
+      "scope": "所审查的是 Problem 9.1 第二句所指定集合中的 a=20 分支。两个列举区间合起来给出 {2,…,9} ∪ ({11,…,27} ∖ {15})，其中 11≤20≤27 且 20≠15。首句的最小 a 问题和第 8 页的 Problem 9.2 各有自己的量词与结论。Theorem 1.3 列举 a∈{10,15} 或 a≥28。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，《On (t − 1)-Chromatic Ramsey Number of Double Stars》，arXiv:2612.18292v1，2026-12-11。印刷页码与 PDF 页码均为 7，第 9 节 Problem 9.1 第二句为 “Decide whether $R^3_2(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 引句还原了 PDF 中的上下标和断行。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Bool、Sum、Fin、Equiv 和 SimpleGraph.TopEdgeLabeling 的颜色类图。Definition 1.1、树的顶点数和 Corollary 3.2 支撑等价性及最小值存在性。否证另依赖 Trureturing 的 exists_no_spanning_copy（a≥6），在 a=20 满足其前提。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154",
+    "domains": "顶点集为 Bool ⊕ (Fin 20 ⊕ Fin 20)，中心为两个 Bool 构造值，两侧叶分别为不相交的 Fin 20。宿主是 Fin 42 上的完全图，颜色集 Fin 3 的标签 0、1、2 可与论文标签 1、2、3 双射对应。量词依次为 ∀χ、∃c 与 f、∀u v。",
+    "nonvacuity": "恒定染色给出实际的三色标记函数，对任一未使用的标签均可取一个双射得到避色副本。另一方面，固定上游构造在 K₄₂ 给出反例，因此全称命题有实际的反例检验。",
+    "preparer": "site-publication-b0190fe6409bc3d501160667467f74f0cca2513c",
+    "reviewer": "site-review-k9wJx-c0Xq2MmSU1yfZhGNyTIF-HbTbfXkJC46GrsTE",
+    "source_sha256": "1f3f04578b2b37adfde6df7e8c201e25d5f071931b8d16267e12a03baef36420",
+    "target_digest": "475a1f86f7dffb31118d0ed3868091917ed3c00ed3fdf600ce31d44c418a8b13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, section nine, second sentence of Problem Nine dot One, with twenty leaves at each centre",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh posed the fixed case within their equality question. The Trureturing team supplies the counterexample by enlarging its explicit fourteen-vertex colouring. Khamseh 与 Safareh 在取等问题中提出了这一固定情形。Trureturing 团队从其十四顶点的明确染色出发，通过膨胀构造给出反例。",
+    "revision": "b0190fe6409bc3d501160667467f74f0cca2513c",
+    "sha256": "1f3f04578b2b37adfde6df7e8c201e25d5f071931b8d16267e12a03baef36420"
+  },
+  "source_digest": "1f3f04578b2b37adfde6df7e8c201e25d5f071931b8d16267e12a03baef36420",
+  "sources": {
+    "README.md": {
+      "sha256": "1f3f04578b2b37adfde6df7e8c201e25d5f071931b8d16267e12a03baef36420"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let vertices := Bool ⊕ (Fin 20 ⊕ Fin 20)\n  let adjacent (u v : vertices) : Prop :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 42) (Fin 3),\n    ∃ (c : Fin 3) (f : vertices ≃ Fin 42),\n      ∀ u v : vertices, adjacent u v → ¬ (χ.labelGraph c).Adj (f u) (f v)\n",
+    "state": "preparing",
+    "target_digest": "475a1f86f7dffb31118d0ed3868091917ed3c00ed3fdf600ce31d44c418a8b13"
+  },
+  "target_id": "proposition"
+}
