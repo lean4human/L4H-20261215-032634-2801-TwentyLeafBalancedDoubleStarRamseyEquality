@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032634-2801-TwentyLeafBalancedDoubleStarRamseyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "475a1f86f7dffb31118d0ed3868091917ed3c00ed3fdf600ce31d44c418a8b13",
+      "source": {
+        "revision": "b0190fe6409bc3d501160667467f74f0cca2513c",
+        "path": "README.md",
+        "sha256": "1f3f04578b2b37adfde6df7e8c201e25d5f071931b8d16267e12a03baef36420",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, with twenty leaves at each centre",
+        "prior_credit": "Khamseh and Safareh posed the fixed case within their equality question. The Trureturing team supplies the counterexample by enlarging its explicit fourteen-vertex colouring. Khamseh 与 Safareh 在取等问题中提出了这一固定情形。Trureturing 团队从其十四顶点的明确染色出发，通过膨胀构造给出反例。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(20,20))=42$. Equivalently, does every three-colouring of the edges of $K_{42}$ admit a copy of $D(20,20)$ and a colour absent from every edge of that copy?",
+          "title": "Ramsey equality for the balanced double star with twenty leaves per centre",
+          "value": "This decides whether the tree order alone forces an omitted-colour copy of the balanced double star with twenty leaves per centre in three colours."
+        },
+        "zh": {
+          "statement": "判定 $R^3_2(D(20,20))=42$ 是否成立。等价地，$K_{42}$ 的每一种三边染色是否都存在一个 $D(20,20)$ 副本和一种该副本所有边共同避开的颜色？",
+          "title": "每侧二十叶的平衡双星是否在树阶达到三色避色拉姆齐数",
+          "value": "本题判定每侧二十叶时，与双星同阶的完全图是否已在每种三边染色下强制出现避色副本。"
+        }
+      }
+    }
+  }
 }
